@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Van der Berg Legal – Amsterdam Law Firm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f7f4ef;
+      --dark: #1a1814;
+      --gold: #b8974a;
+      --gold-light: #d4b06a;
+      --brown: #2e2820;
+      --mid: #6b6257;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5rem;
+      background: rgba(247,244,239,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184,151,74,0.2);
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    nav ul li a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--gold); }
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 0.55rem 1.4rem;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--cream) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-left {
+      padding: 8rem 5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--dark);
+      margin-bottom: 2rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-left p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+    .hero-btns { display: flex; gap: 1.2rem; align-items: center; }
+    .btn-primary {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 1rem 2.2rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-outline {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .btn-outline:hover { color: var(--gold); }
+
+    .hero-right {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(184,151,74,0.12) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(184,151,74,0.03) 60px,
+          rgba(184,151,74,0.03) 61px
+        );
+    }
+    .hero-quote {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--cream);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+    .hero-quote cite {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    /* PRACTICE AREAS */
+    .practice {
+      padding: 8rem 5rem;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 5rem;
+    }
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-tag::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .section-head p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--mid);
+    }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(184,151,74,0.15);
+    }
+    .practice-card {
+      background: var(--cream);
+      padding: 3rem 2.5rem;
+      transition: background 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .practice-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+    .practice-card:hover::after { width: 100%; }
+    .practice-card:hover { background: #f0ece4; }
+    .practice-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      color: rgba(184,151,74,0.15);
+      line-height: 1;
+      margin-bottom: -0.5rem;
+      font-weight: 300;
+    }
+    .practice-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    .practice-card p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--mid);
+    }
+    .practice-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ATTORNEYS */
+    .attorneys {
+      padding: 8rem 5rem;
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .attorneys .section-tag { color: var(--gold-light); }
+    .attorneys .section-tag::before { background: var(--gold-light); }
+    .attorneys h2 { color: var(--cream); margin-bottom: 4rem; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .team-card {
+      border: 1px solid rgba(184,151,74,0.2);
+      padding: 2.5rem;
+      transition: border-color 0.3s;
+    }
+    .team-card:hover { border-color: var(--gold); }
+    .attorney-initial {
+      width: 70px;
+      height: 70px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .team-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .team-card .title {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .team-card p {
+      font-size: 0.83rem;
+      line-height: 1.7;
+      color: rgba(247,244,239,0.5);
+    }
+    .specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+    .tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(184,151,74,0.35);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-left .section-tag { margin-bottom: 1rem; }
+    .contact-left h2 { margin-bottom: 1.5rem; }
+    .contact-left p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-info-item span:first-child {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 80px;
+      padding-top: 2px;
+    }
+    .contact-info-item span:last-child {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(184,151,74,0.3);
+      color: var(--dark);
+      padding: 0.9rem 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(26,24,20,0.35); }
+    .contact-form select { color: rgba(26,24,20,0.5); }
+    .contact-form textarea { height: 100px; resize: none; }
+    .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      padding: 3rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(184,151,74,0.15);
+    }
+    .footer-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+    .footer-logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    footer p { font-size: 0.75rem; color: rgba(247,244,239,0.35); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      color: rgba(247,244,239,0.4);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; }
+    .d4 { animation-delay: 0.55s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .hero-right { display: none; }
+      .practice { padding: 5rem 2rem; }
+      .section-head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .attorneys { padding: 5rem 2rem; }
+      .team-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-name">Van der Berg Legal</div>
+      <div class="logo-sub">Amsterdam · Est. 1987</div>
+    </div>
+    <ul>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#attorneys">Our Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Consult</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag fade-up">Amsterdam · Commercial Law</div>
+      <h1 class="fade-up d1">Law Built on <em>Integrity,</em><br>Sharpened by <em>Experience.</em></h1>
+      <p class="fade-up d2">Van der Berg Legal has advised businesses and individuals across the Netherlands and Europe for over three decades. We bring clarity to complex matters and results where they count most.</p>
+      <div class="hero-btns fade-up d3">
+        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+        <a href="#practice" class="btn-outline">Our Practice Areas</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-quote fade-up d4">
+        <div class="gold-line"></div>
+        <blockquote>"Justice is not merely the absence of wrong — it is the deliberate pursuit of what is right."</blockquote>
+        <cite>— Van der Berg Legal, Founding Principle</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section class="practice" id="practice">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">What We Do</div>
+        <h2>Practice<br><em>Areas</em></h2>
+      </div>
+      <p>Our attorneys bring deep domain expertise to every matter — whether navigating a complex merger, resolving a dispute, or protecting your intellectual property across European markets.</p>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="practice-num">I</div>
+        <div class="practice-icon">⚖️</div>
+        <h3>Corporate & M&A</h3>
+        <p>From incorporation to complex cross-border mergers, we guide businesses through every stage of the corporate lifecycle with precision and care.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">II</div>
+        <div class="practice-icon">🏢</div>
+        <h3>Commercial Litigation</h3>
+        <p>Robust representation in Dutch and European courts. We resolve disputes efficiently, protecting your interests at every stage of proceedings.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">III</div>
+        <div class="practice-icon">💡</div>
+        <h3>Intellectual Property</h3>
+        <p>Trademark, patent, and copyright protection across the EU. We help innovators secure and enforce their most valuable assets.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">IV</div>
+        <div class="practice-icon">🔏</div>
+        <h3>Data & Privacy (GDPR)</h3>
+        <p>Full GDPR compliance advisory, DPA agreements, and breach response. We ensure your organisation operates within the law in every market.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">V</div>
+        <div class="practice-icon">🏗️</div>
+        <h3>Real Estate & Property</h3>
+        <p>Commercial and residential transactions, lease negotiations, and property disputes handled with expertise in Dutch property law.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">VI</div>
+        <div class="practice-icon">🌐</div>
+        <h3>Employment Law</h3>
+        <p>Protecting employers and employees alike. From contracts to dismissal procedures and works council matters — we know Dutch labour law inside out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTORNEYS -->
+  <section class="attorneys" id="attorneys">
+    <div class="section-tag">The Team</div>
+    <h2>Our <em style="font-style:italic; color: var(--gold-light);">Attorneys</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="attorney-initial">M</div>
+        <h3>Maarten van der Berg</h3>
+        <div class="title">Senior Partner · Corporate Law</div>
+        <p>Maarten founded the firm in 1987 after years at the Amsterdam Bar. He has advised on over 400 M&A transactions and is regarded as one of the Netherlands' leading corporate attorneys.</p>
+        <div class="specialties">
+          <span class="tag">M&A</span>
+          <span class="tag">Corporate</span>
+          <span class="tag">Governance</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="attorney-initial">S</div>
+        <h3>Sophie Linden</h3>
+        <div class="title">Partner · IP & Technology</div>
+        <p>Sophie leads our IP practice with a focus on tech and media clients. A former legal advisor to the Dutch Patent Office, she combines deep technical knowledge with commercial pragmatism.</p>
+        <div class="specialties">
+          <span class="tag">IP</span>
+          <span class="tag">Tech Law</span>
+          <span class="tag">GDPR</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="attorney-initial">J</div>
+        <h3>Jan-Willem Hoekstra</h3>
+        <div class="title">Partner · Litigation</div>
+        <p>Jan-Willem is a tenacious litigator with a 20-year track record in Dutch and EU courts. He handles complex commercial disputes and international arbitration with calm authority.</p>
+        <div class="specialties">
+          <span class="tag">Litigation</span>
+          <span class="tag">Arbitration</span>
+          <span class="tag">Employment</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-left">
+      <div class="section-tag">Get in Touch</div>
+      <h2>Schedule a <em style="font-style:italic; color: var(--gold);">Consultation</em></h2>
+      <p>We offer confidential initial consultations to understand your situation and outline how we can help. Our team typically responds within one business day.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <span>Address</span>
+          <span>Herengracht 182<br>1016 BR Amsterdam</span>
+        </div>
+        <div class="contact-info-item">
+          <span>Phone</span>
+          <span>+31 20 555 0187</span>
+        </div>
+        <div class="contact-info-item">
+          <span>Email</span>
+          <span>info@vanderberglegal.nl</span>
+        </div>
+        <div class="contact-info-item">
+          <span>Hours</span>
+          <span>Mon–Fri, 08:30–18:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="First Name"/>
+        <input type="text" placeholder="Last Name"/>
+      </div>
+      <input type="email" placeholder="Email Address"/>
+      <input type="text" placeholder="Company (optional)"/>
+      <select>
+        <option value="" disabled selected>Area of Legal Matter</option>
+        <option>Corporate & M&A</option>
+        <option>Commercial Litigation</option>
+        <option>Intellectual Property</option>
+        <option>Data & Privacy (GDPR)</option>
+        <option>Real Estate</option>
+        <option>Employment Law</option>
+        <option>Other</option>
+      </select>
+      <textarea placeholder="Briefly describe your matter..."></textarea>
+      <button class="submit-btn">Request Consultation →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-logo-name">Van der Berg Legal</div>
+      <div class="footer-logo-sub">Advocaten · Amsterdam</div>
+    </div>
+    <p>© 2024 Van der Berg Legal N.V. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Bar Association</a>
+    </div>
+  </footer>
+
+</body>
+</html>
